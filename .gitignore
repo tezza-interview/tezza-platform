@@ -1,0 +1,36 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.env
+
+# Env / secrets (keep *.example)
+.env
+.env.local
+.env.*.local
+
+# IDE / OS
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+.DS_Store
+*.log
+
+# Submission packaging
+dist-submission/
+*.zip
+
+# Cloned sibling repos (see scripts/clone-all.sh)
+services/*/
+lending-common/
+lending-security/
+frontend/

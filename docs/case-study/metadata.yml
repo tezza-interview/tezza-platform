@@ -1,0 +1,48 @@
+project:
+  name: Tezza Lending Application
+  description: Microservices-based lending platform for the Tezza technical interview case study
+  assessment_name: Java Lending Application Development
+  assessment_source: Interview Case Study-Tezza-1.pdf (requirements also captured in implementation specification)
+document:
+  version: "1.0.0"
+project_version: "0.1.0-SNAPSHOT"
+dates:
+  created: "2025-12-10"
+  last_updated: "2025-12-10"
+status:
+  implementation: DOCUMENTED_MVP
+  development_phase: HANDOVER_COMPLETE
+technology:
+  language: Java 21
+  framework: Spring Boot 3.3.6
+  database: PostgreSQL 16
+  orm: Spring Data JPA
+  migrations: Flyway
+  messaging: RabbitMQ 3.13
+  build: Maven
+  testing: JUnit 5, Mockito, Spring Boot Test, Testcontainers
+architecture:
+  style: Microservices
+services:
+  - id: product-service
+    port: 8081
+    database: product_db
+  - id: customer-service
+    port: 8082
+    database: customer_db
+  - id: loan-service
+    port: 8083
+    database: loan_db
+  - id: notification-service
+    port: 8084
+    database: notification_db
+scope: Product, customer, loan lifecycle, billing, background sweeps, event-driven notifications
+assumptions: See docs/01-requirements/scope-and-assumptions.md
+known_limitations:
+  - Simulated disbursement and notification channel providers (no external PSP/SMS vendor)
+  - Interest not modelled unless daily fees represent cost of funds (documented)
+outstanding_items:
+  - Testcontainers integration tests (see docs/08-handover/outstanding-items.md)
+  - Automated sweep and concurrency tests
+  - Transactional outbox for reliable RabbitMQ publish
+  - Production-grade secret management and observability stack
